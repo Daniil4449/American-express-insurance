@@ -534,8 +534,8 @@
 
     <div id="moistureSection" style="display:none; margin-top:12px;">
       <div class="level-label">Додаткові послуги</div>
-      <div class="moisture-card selected" id="moistureCard" onclick="toggleMoisture()">
-        <div class="moisture-check" id="moistureCheck">✓</div>
+      <div class="moisture-card" id="moistureCard" onclick="toggleMoisture()">
+        <div class="moisture-check" id="moistureCheck"></div>
         <div class="moisture-icon">💧</div>
         <div class="moisture-info">
           <div class="moisture-name">Вологопоглиначі</div>
@@ -644,6 +644,7 @@ function selectRegion(region) {
   selectedRegion = region;
   document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('region-' + region).classList.add('active');
+  document.getElementById('region-error').style.display = 'none';
   const sec = document.getElementById('moistureSection');
   if (region === 'kr') {
     sec.style.display = 'block';
