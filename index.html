@@ -530,6 +530,7 @@
       <button class="region-btn" id="region-eu" onclick="selectRegion('eu')">🇪🇺<br>Європа</button>
       <button class="region-btn kr" id="region-kr" onclick="selectRegion('kr')">🇰🇷<br>Корея</button>
     </div>
+    <div id="region-error" style="color:var(--red);font-size:13px;display:none;margin-top:6px;">⚠️ Оберіть звідки авто</div>
 
     <div id="moistureSection" style="display:none; margin-top:12px;">
       <div class="level-label">Додаткові послуги</div>
@@ -792,6 +793,18 @@ document.getElementById('clientDate').value = today.toISOString().split('T')[0];
 
 function submitForm() {
   let valid = true;
+
+  if (!selectedRegion) {
+    document.querySelectorAll('.region-btn').forEach(b => {
+      b.style.borderColor = 'var(--red)';
+      b.style.background = '#fff5f5';
+      setTimeout(() => { b.style.borderColor = ''; b.style.background = ''; }, 2000);
+    });
+    document.getElementById('region-error').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('region-error').style.display = 'none';
+  }
 
   const hasLevel = selectedMainLevel !== null || rndSelected;
   if (!hasLevel) {
